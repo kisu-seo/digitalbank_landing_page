@@ -5,7 +5,9 @@
 ## 지금까지 한 일
 - Frontend Mentor "Digitalbank landing page" 챌린지를 Vite + Tailwind CSS 4 + Vanilla JS로 전체 구현 완료 (`index.html`, `src/style.css`, `src/main.js`)
 - 디자인 토큰(컬러/타이포그래피/스페이싱)을 `style-guide.md` ↔ `src/style.css`의 `@theme`로 전부 동기화, 375/768/1440px 반응형 및 hover/focus 상태를 스크린샷으로 검증 완료
-- 모바일 내비 토글 버그 2건(헤더 높이 밀림, Gradient 2 오버레이 위치 어긋남)을 원인 분석 후 수정 완료 — 상세 원인은 `MEMORY.md` 마지막 두 항목 참고
+- 모바일 내비 토글 버그 2건(헤더 높이 밀림, Gradient 2 오버레이 위치 어긋남)을 원인 분석 후 수정 완료 — 상세 원인은 `MEMORY.md` 참고
+- 히어로 이미지와 배경의 DOM 분리 및 마진 병합 우회(top 오프셋 활용)를 통한 독립 포지셔닝 튜닝 완료
+- 기사 카드 패딩(py-6 px-8), 모서리 반경(rounded-[5px]), 그림자 삭제 및 최신 기사 섹션 배경색 흰색 변경 완료
 
 ## 다음에 할 일
 - (선택) 히어로 데스크톱 배경 블롭 위치 미세 조정 — 시안 대비 ±수 px 수준 차이, `PROGRESS.md` "남은 개선 후보" 참고

@@ -1,0 +1,88 @@
+/* === Tailwind 엔트리 === */
+@import "tailwindcss";
+
+/* === 디자인 토큰 (style-guide.md 기준) === */
+@theme {
+  /* --- 컬러 --- */
+  --color-blue-950: #2D314D;
+  --color-green-500: #33D35E;
+  --color-cyan-400: #2AB6D9;
+  --color-green-400: #30C88F;
+  --color-gray-600: #9597A5;
+  --color-gray-100: #F4F5F7;
+  --color-gray-50: #FAFAFA;
+
+  /* --- 폰트 --- */
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* --- 타이포그래피 (Text Preset 1~8) --- */
+  --text-preset-1: 3.5rem; /* 56px */
+  --text-preset-1--line-height: 1.2;
+  --text-preset-1--letter-spacing: -1px;
+  --text-preset-1--font-weight: 300;
+
+  --text-preset-2: 2.5rem; /* 40px */
+  --text-preset-2--line-height: 1.2;
+  --text-preset-2--letter-spacing: -0.75px;
+  --text-preset-2--font-weight: 300;
+
+  --text-preset-3: 2rem; /* 32px */
+  --text-preset-3--line-height: 1.2;
+  --text-preset-3--letter-spacing: -0.5px;
+  --text-preset-3--font-weight: 300;
+
+  --text-preset-4: 1.5rem; /* 24px */
+  --text-preset-4--line-height: 1.15;
+  --text-preset-4--letter-spacing: -0.4px;
+  --text-preset-4--font-weight: 300;
+
+  --text-preset-5: 1.125rem; /* 18px */
+  --text-preset-5--line-height: 1.55;
+  --text-preset-5--letter-spacing: -0.25px;
+  --text-preset-5--font-weight: 400;
+
+  --text-preset-6: 1rem; /* 16px */
+  --text-preset-6--line-height: 1.2;
+  --text-preset-6--letter-spacing: -0.25px;
+  --text-preset-6--font-weight: 300;
+
+  --text-preset-7b: 0.875rem; /* 14px Bold */
+  --text-preset-7b--line-height: 2;
+  --text-preset-7b--letter-spacing: 0px;
+  --text-preset-7b--font-weight: 700;
+
+  --text-preset-7r: 0.875rem; /* 14px Regular */
+  --text-preset-7r--line-height: 1.15;
+  --text-preset-7r--letter-spacing: 0px;
+  --text-preset-7r--font-weight: 400;
+
+  --text-preset-8: 0.625rem; /* 10px */
+  --text-preset-8--line-height: 1.15;
+  --text-preset-8--letter-spacing: 0px;
+  --text-preset-8--font-weight: 400;
+}
+
+/* 참고: 스페이싱 8~80px 및 72px(gap-18)·120px(gap-30)은
+   Tailwind v4 동적 스케일(0.25rem 단위)로 기본 지원되어 커스텀 키 불필요 */
+
+/* === 컴포넌트 (반복 사용 요소) === */
+@layer components {
+  /* --- CTA 버튼 (Gradient 1: green-500 → cyan-400) --- */
+  .btn-invite {
+    @apply rounded-full bg-linear-217 from-green-500 from-[8%] to-cyan-400 to-[98%]
+           px-8 py-2 text-preset-7b text-white transition-opacity
+           hover:opacity-60
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400;
+  }
+
+  /* --- 헤더 내비 링크 (데스크톱: hover 시 하단 그라디언트 바) --- */
+  .nav-link {
+    @apply transition-colors
+           hover:text-green-400 focus-visible:text-green-400 focus-visible:outline-none
+           lg:relative lg:flex lg:h-full lg:items-center
+           lg:hover:text-blue-950 lg:focus-visible:text-blue-950
+           lg:after:absolute lg:after:inset-x-0 lg:after:bottom-0 lg:after:h-1
+           lg:after:bg-linear-217 lg:after:from-green-500 lg:after:to-cyan-400
+           lg:after:opacity-0 lg:hover:after:opacity-100 lg:focus-visible:after:opacity-100;
+  }
+}
